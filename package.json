@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "npm-run-all --parallel vite json-server",
-	"vite": "vite",
+    "vite": "vite",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-	"json-server": "json-server --watch src/db.json --port 3005"
+    "json-server": "json-server --watch src/db.json --port 3005"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.17",
@@ -20,6 +20,7 @@
     "react-hook-form": "^7.69.0",
     "react-redux": "^9.2.0",
     "react-router": "^7.11.0",
+    "react-router-dom": "^7.11.0",
     "redux": "^5.0.1",
     "redux-thunk": "^3.1.0",
     "styled-components": "^6.1.19",
