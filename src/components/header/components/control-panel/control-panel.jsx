@@ -1,10 +1,19 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Icon, Button } from "../../../../components";
-import styled from "styled-components";
+import { useDispatch, useSelector } from 'react-redux';
+import { Icon, Button } from '../../../../components';
+import styled from 'styled-components';
+import { ROLE } from '../../../../constants';
+import {
+	selectUserRole,
+	selectUserLogin,
+	selectUserSession,
+} from '../../../../selectors';
+import { logout } from '../../../../actions';
 
 const RightAligned = styled.div`
 	display: flex;
 	justify-content: flex-end;
+	aligh-items: center;
 `;
 
 const StyledIcon = styled.div`
@@ -13,28 +22,53 @@ const StyledIcon = styled.div`
 	}
 `;
 
+const UserName = styled.div`
+	font-size: 18px;
+	font-weight: bold;
+`;
+
 const ControlPanelContainer = ({ className }) => {
 	const navigate = useNavigate();
+	const dispatch = useDispatch();
+	const roleId = useSelector(selectUserRole);
+	const login = useSelector(selectUserLogin);
+	const session = useSelector(selectUserSession);
 
 	return (
 		<div className={className}>
 			<RightAligned>
-				<Button>
-					<Link to="/login">Войти</Link>
-				</Button>
+				{roleId === ROLE.GUEST ? (
+					<Button>
+						<Link to="/login">Войти</Link>
+					</Button>
+				) : (
+					<>
+						<UserName>{login}</UserName>
+						<StyledIcon>
+							<Icon
+								id="fa-sign-out"
+								margin="0 0 0 10px"
+								onClick={() => dispatch(logout(session))}
+							/>
+						</StyledIcon>
+					</>
+				)}
 			</RightAligned>
+
 			<RightAligned>
 				<StyledIcon onClick={() => navigate(-1)}>
 					<Icon id="fa-backward" size="20px" margin="10px 0 0 0" />
 				</StyledIcon>
 
-				<Link to="/post"><Icon id="fa-file-text-o" size="20px" margin="10px 0 0 16px" /></Link>
-				<Link to="/users"><Icon id="fa-users" size="20px" margin="10px 0 0 16px" /></Link>
+				<Link to="/post">
+					<Icon id="fa-file-text-o" size="20px" margin="10px 0 0 16px" />
+				</Link>
+				<Link to="/users">
+					<Icon id="fa-users" size="20px" margin="10px 0 0 16px" />
+				</Link>
 			</RightAligned>
 		</div>
 	);
 };
 
 export const ControlPanel = styled(ControlPanelContainer)``;
-
-
