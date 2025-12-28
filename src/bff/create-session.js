@@ -4,10 +4,10 @@ import { ROLE } from '../constants';
 export const createSession = (roleId) => {
 	const session = {
 		logout() {
-				Object.keys(session).forEach((key) => {
-					delete session[key];
-				});
-			},
+			Object.keys(session).forEach((key) => {
+				delete session[key];
+			});
+		},
 	};
 
 	switch (roleId) {
@@ -24,7 +24,7 @@ export const createSession = (roleId) => {
 		}
 
 		default:
-			//ничего
+		//ничего
 	}
 
 	return session;
