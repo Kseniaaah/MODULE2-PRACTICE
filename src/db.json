@@ -105,5 +105,58 @@
       "published_at": "2045-07-30"
     }
   ],
-  "comments": []
+  "comments": [
+    {
+      "author_id": "001",
+      "post_id": "001",
+      "published_at": "2055-04-01 21:56",
+      "content": "2222",
+      "id": 1
+    },
+    {
+      "author_id": "001",
+      "post_id": "001",
+      "published_at": "2044-03-10 12:59",
+      "content": "2222",
+      "id": 2
+    },
+    {
+      "author_id": "001",
+      "post_id": "001",
+      "published_at": "2058-11-15 07:21",
+      "content": "1111111111",
+      "id": 3
+    },
+    {
+      "author_id": "001",
+      "post_id": "001",
+      "published_at": "2041-11-18 11:30",
+      "content": "gthtthdhdh",
+      "id": 4
+    }
+  ],
+  "sessions": [
+    {
+      "hash": "0.57823562041036569159047076027491129934787750244141",
+      "user": {
+        "id": "001",
+        "login": "ksenia",
+        "password": "ksenia123",
+        "registeredAt": "2025-09-22",
+        "roleId": 0
+      },
+      "id": 1
+    },
+    {
+      "hash": "0.29749467420993458421918376188841648399829864501953",
+      "user": {
+        "id": "001",
+        "login": "ksenia",
+        "password": "ksenia123",
+        "registeredAt": "2025-09-22",
+        "roleId": 0
+      },
+      "id": 2
+    }
+  ]
 }

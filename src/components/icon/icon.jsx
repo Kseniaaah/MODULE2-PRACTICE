@@ -13,5 +13,6 @@ export const Icon = styled(IconContainer)`
 
 	&: hover {
 		cursor: pointer;
+		vertical-align: middle;
 	}
 `;
