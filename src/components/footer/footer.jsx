@@ -8,9 +8,9 @@ const FooterContainer = ({ className }) => {
 
 	useEffect(() => {
 		fetch(
-			'https://api.openweathermap.org/data/2.5/weather?q=Moscow&units=metric&appid=c604238cb26ce655a08b3b3750b4635f',
+			'https://api.openweathermap.org/data/2.5/weather?q=Moscow&units=metric&appid=dff1d2ee33c2d05c8147b7a00c452844',
 		)
-			.then((res) => res.json())
+			.then((res) =>  res.json())
 			.then(({ name, main, weather }) => {
 				setCity(name);
 				setTemperature(Math.round(main.temp));
@@ -46,5 +46,5 @@ export const Footer = styled(FooterContainer)`
 	padding: 20px 40px;
 	font-weight: bold;
 	background-color: rgb(255, 255, 255);
-	box-shadow: rgb(0, 0, 0) 0px, 2px 17px;
+	box-shadow: rgb(0, 0, 0) 0px 2px 17px;
 `;
