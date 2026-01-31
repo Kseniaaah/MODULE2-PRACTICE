@@ -8,11 +8,12 @@ export const useServerRequest = () => {
 
 	return useCallback(
 		(operation, ...params) => {
-			const request = ['register', 'authorize', 'fetchPost'].includes(operation)
+			const request = ['register', 'authorize', 'fetchPost', 'fetchPosts'].includes(
+				operation,
+			)
 				? params
 				: [session, ...params];
-			console.log('Session: ' + session);
-			console.log('Request: ' + request);
+
 			return server[operation](...request);
 		},
 		[session],
