@@ -8,7 +8,7 @@ const FooterContainer = ({ className }) => {
 
 	useEffect(() => {
 		fetch(
-			'https://api.openweathermap.org/data/2.5/weather?q=Moscow&units=metric&appid=dff1d2ee33c2d05c8147b7a00c452844',
+			'https://api.openweathermap.org/data/2.5/weather?q=Moscow&units=metric&appid=dff1d2ee33c2d05c8147b7a00c452844&lang=ru',
 		)
 			.then((res) =>  res.json())
 			.then(({ name, main, weather }) => {
