@@ -8,8 +8,6 @@ import {
 } from '../../selectors';
 import styled from 'styled-components';
 
-const Discription = styled.div``;
-
 const ModalContainer = ({ className }) => {
 	const isOpen = useSelector(selectModalIsOpen);
 	const text = useSelector(selectModalText);

@@ -14,7 +14,7 @@ import { checkAccess } from '../../../../utils';
 const RightAligned = styled.div`
 	display: flex;
 	justify-content: flex-end;
-	aligh-items: center;
+	align-items: center;
 `;
 
 const UserName = styled.div`

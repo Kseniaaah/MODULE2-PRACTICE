@@ -8,7 +8,7 @@ const Discription = styled.div`
 const HeaderContainer = ({ className }) => (
 	<header className={className}>
 		<Logo />
-		<Discription>Веб-тезнологии<br />Написание кода<br />Разбор ошибок</Discription>
+		<Discription>Веб-технологии<br />Написание кода<br />Разбор ошибок</Discription>
 		<ControlPanel />
 	</header>
 );
