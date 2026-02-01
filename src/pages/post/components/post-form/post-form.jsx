@@ -50,6 +50,7 @@ const PostFormContainer = ({ className, id, title, imageUrl, content, publishedA
 					<Icon
 						id="fa-floppy-o"
 						size="21px"
+						margin="0 10px 0 0"
 						onClick={onSave}
 					/>
 				}
