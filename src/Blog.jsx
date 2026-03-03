@@ -1,6 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import { Error, Header, Footer, Modal } from './components';
-import { ERROR } from './constants'
+import { baseUrl, ERROR } from './constants';
 import { Authorization, Registration, Main, Users, Post } from './pages';
 import { useDispatch } from 'react-redux';
 import { setUser } from './actions';
@@ -34,12 +34,19 @@ export const Blog = () => {
 
 		const currentUserData = JSON.parse(currentUserDataJSON);
 
-		dispatch(setUser({
-			...currentUserData,
-			roleId: Number(currentUserData.roleId),
-		}));
+		dispatch(
+			setUser({
+				...currentUserData,
+				roleId: Number(currentUserData.roleId),
+			}),
+		);
 	}, [dispatch]);
 
+	useLayoutEffect(() => {
+		fetch(baseUrl + '/posts')
+			.then((res) => res.json())
+			.then(console.log);
+	});
 	return (
 		<AppColumn>
 			<Header />

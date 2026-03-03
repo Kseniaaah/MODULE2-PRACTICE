@@ -3,10 +3,10 @@ import { useSelector } from 'react-redux';
 import { selectUserRole } from '../../selectors';
 import { PrivateContent, H2 } from '../../components';
 import { TableRow, UserRow } from './components';
-import { useServerRequest } from '../../hooks';
 import { checkAccess } from '../../utils';
 import styled from 'styled-components';
 import { ROLE } from '../../constants';
+import { request } from '../../utils/requset';
 
 const UsersContainer = ({ className }) => {
 	const [users, setUsers] = useState([]);
@@ -15,32 +15,31 @@ const UsersContainer = ({ className }) => {
 	const [shouldUpdateUserList, setShouldUpdateUserList] = useState(false);
 	const userRole = useSelector(selectUserRole);
 
-	const requestServer = useServerRequest();
 
 	useEffect(() => {
 		if (!checkAccess([ROLE.ADMIN], userRole)) {
 			return;
 		}
 
-		Promise.all([requestServer('fetchUsers'), requestServer('fetchRoles')]).then(
+		Promise.all([request('/users'), request('/users/roles')]).then(
 			([usersRes, rolesRes]) => {
 				if (usersRes.error || rolesRes.error) {
 					setErrorMessage(usersRes.error || rolesRes.error);
 					return;
 				}
 
-				setUsers(usersRes.res);
-				setRoles(rolesRes.res);
+				setUsers(usersRes.data);
+				setRoles(rolesRes.data);
 			},
 		);
-	}, [requestServer, shouldUpdateUserList, userRole]);
+	}, [shouldUpdateUserList, userRole]);
 
 	const onUserRemove = (userId) => {
 		if (!checkAccess([ROLE.ADMIN], userRole)) {
 			return;
 		}
 
-		requestServer('removeUser', userId).then(() => {
+		request(`/users/${userId}`, 'DELETE').then(() => {
 			setShouldUpdateUserList(!shouldUpdateUserList);
 		});
 	};
